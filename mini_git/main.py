@@ -1,13 +1,19 @@
+"""Mini Git REPL 입력 루프를 실행한다."""
 
+from mini_git.decorator import handle_repl_error
+
+
+@handle_repl_error
 def main():
+    """mini-git> 프롬프트를 띄우고 종료 명령까지 입력을 반복한다."""
     while True:
-        _input = input("mini-git> ").strip()
+        line = input("mini-git> ").strip()
 
-        if _input == "":
+        if not line:
             continue
 
-        if _input.lower() == "exit" or _input.lower() == "quit":
-            print(f"장비를 정지합니다.")
+        if line.lower() in ("exit", "quit"):
+            print("장비를 정지합니다.")
             return
 
-        print(f"{_input}")
+        print(line)
