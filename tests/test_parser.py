@@ -1,9 +1,9 @@
 """tokenize 동작 테스트"""
 
 import unittest
-from mini_git.commands import tokenize
+from mini_git.parser import tokenize
 
-class TestCommands(unittest.TestCase):
+class TestParser(unittest.TestCase):
     def test_command(self):
 
         self.assertEqual(
