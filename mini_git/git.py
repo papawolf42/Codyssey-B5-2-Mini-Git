@@ -12,8 +12,15 @@ class MiniGit:
         self.head = None
         self.branch = "main"# default is main
         self.count = 0
+        self.ready = False
 
     def commit(self, message):
+        if self.ready is False:
+            raise ValueError("Repository not initialized. Run INIT <user_name> first.")
+
+        if message.strip() == "":
+            raise ValueError("Invalid args: commit message cannot be empty")
+
         parents = [self.head] if self.head is not None else []
 
         commit = Commit(message, parents, self.user, self.email, self.count)
@@ -22,6 +29,13 @@ class MiniGit:
         self.head = commit.hash
         self.branches[self.branch] = commit.hash
 
+    def init(self, user_name):
+        """사용자를 설정하고 준비 상태를 켠다."""
+        if user_name.strip() == "":
+            raise ValueError("Invalid args: user name cannot be empty")
+
+        self.user = user_name
+        self.ready = True
 
 class Commit:
     def __init__(self, message, parents, author, email, count):

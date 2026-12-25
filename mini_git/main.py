@@ -1,6 +1,7 @@
 """Mini Git REPL 입력 루프를 실행한다."""
 
 from mini_git.decorator import handle_repl_error
+from mini_git.parser import tokenize
 
 
 @handle_repl_error
@@ -12,7 +13,9 @@ def main():
         if not line:
             continue
 
-        if line.lower() in ("exit", "quit"):
+        tokens = tokenize(line)
+
+        if tokens[0].lower() in ("exit", "quit"):
             print("장비를 정지합니다.")
             return
 
