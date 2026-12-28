@@ -1,4 +1,4 @@
-"""토큰을 해석해 알맞은 MiniGit 메서드에 연결하고 출력 문자열을 반환한다."""
+"""MiniGit command dispatcher and output formatter."""
 
 
 def _cmd_init(git, tokens):
@@ -23,7 +23,7 @@ COMMANDS = {
 
 
 def run_command(git, tokens):
-    """첫 번째 토큰으로 명령어를 찾아 인자 수를 검사하고 실행한다."""
+    """Resolve and run a command after checking token count; return None if empty."""
     if len(tokens) == 0:
         return None
 

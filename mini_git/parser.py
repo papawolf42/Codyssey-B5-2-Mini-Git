@@ -1,8 +1,8 @@
-"""들어온 명령어를 토큰으로 나누되, 쌍따옴표는 공백을 무시하고 하나의 토큰으로 취급한다."""
+"""Command-line tokenizer with double-quote stripping."""
 
 
 def tokenize(line):
-    """Command line을 토큰 단위로 나눈다. 쌍따옴표 안의 공백은 토큰으로 취급하지 않는다."""
+    """Split a line on whitespace, keeping quoted whitespace and stripping quotes."""
     tokens = []
 
     position = 0
@@ -21,7 +21,7 @@ def tokenize(line):
 
 
 def _read_token(line, pos):
-    """토큰 하나와 다음 읽을 위치를 반환한다. 쌍따옴표 안의 공백은 토큰에 포함된다."""
+    """Return one unquoted token and the next index; raise ValueError if a quote is unclosed."""
     token = []
     in_quote = False
 

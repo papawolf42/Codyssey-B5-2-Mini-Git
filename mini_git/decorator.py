@@ -1,10 +1,10 @@
-"""REPL 실행 중 발생하는 종료 예외를 처리하는 데코레이터."""
+"""Decorator for handling EOFError and KeyboardInterrupt in the REPL."""
 
 import functools
 
 
 def handle_repl_error(func):
-    """REPL에서 발생하는 종료 예외를 잡아 깔끔하게 끝내는 데코레이터."""
+    """Return a wrapper that prints a notice and returns None on EOFError or KeyboardInterrupt."""
 
     @functools.wraps(func)
     def wrapper(*args, **kwargs):

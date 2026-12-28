@@ -1,4 +1,4 @@
-"""Mini Git REPL 입력 루프를 실행한다."""
+"""MiniGit prompt loop (currently echoes input)."""
 
 from mini_git.decorator import handle_repl_error
 from mini_git.parser import tokenize
@@ -6,7 +6,7 @@ from mini_git.parser import tokenize
 
 @handle_repl_error
 def main():
-    """mini-git> 프롬프트를 띄우고 종료 명령까지 입력을 반복한다."""
+    """Echo input at the mini-git> prompt until exit or quit is entered."""
     while True:
         line = input("mini-git> ").strip()
 

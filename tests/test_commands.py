@@ -1,4 +1,4 @@
-"""commands.py 명령어 라우팅 및 인자 수 검증 테스트."""
+"""Tests for command routing and token count validation."""
 
 import unittest
 from mini_git.commands import run_command

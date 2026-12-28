@@ -1,4 +1,4 @@
-"""MiniGit 클래스 정의 모듈"""
+"""MiniGit repository logic and Commit model."""
 
 import hashlib
 from datetime import datetime
@@ -33,7 +33,7 @@ class MiniGit:
         self.branches[self.branch] = commit.hash
 
     def init(self, user_name):
-        """사용자를 설정하고 준비 상태를 켠다."""
+        """Set a non-blank user, mark the repository ready, and keep existing history."""
         if user_name.strip() == "":
             raise ValueError("Invalid args: user name cannot be empty")
 
@@ -50,7 +50,7 @@ class Commit:
         self.hash: str = self._cat_file()
 
     def _cat_file(self):
-        """커밋용 해시를 생성한다."""
+        """Generate a 64-character SHA-256 commit hash."""
         email = self.email if self.email is not None else ""
         potato = "\n".join([
             self.message,

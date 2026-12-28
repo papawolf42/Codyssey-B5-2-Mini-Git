@@ -1,4 +1,4 @@
-"""git.py 핵심 동작 테스트."""
+"""Tests for core MiniGit behavior."""
 
 import unittest
 from mini_git.git import MiniGit

@@ -1,4 +1,4 @@
-"""tokenize 동작 테스트"""
+"""Tests for command-line tokenization."""
 
 import unittest
 from mini_git.parser import tokenize
