@@ -1,9 +1,10 @@
 """MiniGit command dispatcher and output formatter."""
 
+from mini_git.git import MiniGit
 from mini_git.hash import short_hash
 
 
-def _cmd_init(git, tokens):
+def _cmd_init(git: MiniGit, tokens: list[str]):
     git.init(tokens[1])
     return (
         "Initialized repository.\n"
@@ -12,7 +13,7 @@ def _cmd_init(git, tokens):
     )
 
 
-def _cmd_commit(git, tokens):
+def _cmd_commit(git: MiniGit, tokens: list[str]):
     git.commit(tokens[1])
     return f"[{git.branch} {short_hash(git.head)}] {tokens[1]}"
 
@@ -24,7 +25,7 @@ COMMANDS = {
 }
 
 
-def run_command(git, tokens):
+def run_command(git: MiniGit, tokens: list[str]):
     """Resolve and run a command after checking token count; return None if empty."""
     if len(tokens) == 0:
         return None
