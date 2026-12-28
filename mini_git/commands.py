@@ -1,5 +1,7 @@
 """MiniGit command dispatcher and output formatter."""
 
+from mini_git.hash import short_hash
+
 
 def _cmd_init(git, tokens):
     git.init(tokens[1])
@@ -12,7 +14,7 @@ def _cmd_init(git, tokens):
 
 def _cmd_commit(git, tokens):
     git.commit(tokens[1])
-    return f"[{git.branch} {git.head}] {tokens[1]}"
+    return f"[{git.branch} {short_hash(git.head)}] {tokens[1]}"
 
 
 # (실행 함수, 예상 토큰 수). None이면 가변 길이로 핸들러가 직접 검사한다.

@@ -28,7 +28,7 @@ class TestCommands(unittest.TestCase):
 
         result = run_command(self.git, ["commit", "Initial commit"])
 
-        self.assertEqual(result, f"[main {self.git.head}] Initial commit")
+        self.assertEqual(result, f"[main {self.git.head[:6]}] Initial commit")
 
     def test_invalid_command_and_token_count(self):
         with self.assertRaisesRegex(ValueError, "Unknown command: nothing"):
