@@ -48,3 +48,27 @@ class _TruncIndex:
             else:
                 current = entry
 
+    def resolve(self, prefix):
+        """Return the full commit hash matching prefix, or raise ValueError.
+
+        Caller must ensure prefix is non-empty.
+        """
+        target = prefix.lower()
+        current = self.root
+
+        for char in target:
+            if isinstance(current, str):
+                break
+
+            if char not in current:
+                raise ValueError(f"Unknown commit: {prefix}")
+
+            current = current[char]
+
+        if isinstance(current, dict):
+            raise ValueError(f"Ambiguous commit: {prefix}")
+
+        if current.startswith(target):
+            return current
+
+        raise ValueError(f"Unknown commit: {prefix}")
