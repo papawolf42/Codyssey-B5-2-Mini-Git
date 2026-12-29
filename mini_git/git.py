@@ -3,12 +3,15 @@
 import hashlib
 from datetime import datetime
 
+from mini_git.hash import _TruncIndex
+
 
 class MiniGit:
     def __init__(self):
         self.user = None
         self.email = None
         self.commits: dict[str, Commit] = {}
+        self.hash_index = _TruncIndex()
         self.branches = {}
         self.head = None
         self.branch = "main"# default is main
@@ -29,6 +32,7 @@ class MiniGit:
                 break
 
         self.commits[commit.hash] = commit
+        self.hash_index.add(commit.hash)
         self.head = commit.hash
         self.branches[self.branch] = commit.hash
 
