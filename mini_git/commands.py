@@ -19,10 +19,22 @@ def _cmd_commit(git: MiniGit, tokens: list[str]):
     return f"[{git.branch} {short_hash(git.head)}] {tokens[1]}"
 
 
+def _cmd_branch(git: MiniGit, tokens: list[str]):
+    git.create_branch(tokens[1])
+    return f"Created branch: {tokens[1]}"
+
+
+def _cmd_switch(git: MiniGit, tokens: list[str]):
+    git.switch(tokens[1])
+    return f"Switched to branch: {git.branch}"
+
+
 # (실행 함수, 예상 토큰 수). None이면 가변 길이로 핸들러가 직접 검사한다.
 COMMANDS = {
     "init": (_cmd_init, 2),
     "commit": (_cmd_commit, 2),
+    "branch": (_cmd_branch, 2),
+    "switch": (_cmd_switch, 2),
 }
 
 
