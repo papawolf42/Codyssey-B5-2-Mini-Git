@@ -29,12 +29,27 @@ def _cmd_switch(git: MiniGit, tokens: list[str]):
     return f"Switched to branch: {git.branch}"
 
 
+def _cmd_search(git: MiniGit, tokens: list[str]):
+    arg = tokens[1]
+    if arg.startswith("--author="):
+        commits = git.search_author(arg.removeprefix("--author="))
+    else:
+        commits = git.search_keyword(arg)
+
+    if len(commits) == 0:
+        return "No commits found."
+
+    lines = [f"- {short_hash(c.hash)}: {c.message}" for c in commits]
+    return f"Found {len(commits)} commit(s):\n\n" + "\n".join(lines)
+
+
 # (실행 함수, 예상 토큰 수). None이면 가변 길이로 핸들러가 직접 검사한다.
 COMMANDS = {
     "init": (_cmd_init, 2),
     "commit": (_cmd_commit, 2),
     "branch": (_cmd_branch, 2),
     "switch": (_cmd_switch, 2),
+    "search": (_cmd_search, 2),
 }
 
 
