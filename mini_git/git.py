@@ -19,6 +19,12 @@ def _require_ready(func):
     return wrapper
 
 
+def _require_not_empty(value, label):
+    """Raise ValueError if value is empty or whitespace-only."""
+    if value.strip() == "":
+        raise ValueError(f"Invalid args: {label} cannot be empty")
+
+
 class MiniGit:
     def __init__(self):
         self.user = None
@@ -32,8 +38,7 @@ class MiniGit:
 
     @_require_ready
     def commit(self, message):
-        if message.strip() == "":
-            raise ValueError("Invalid args: commit message cannot be empty")
+        _require_not_empty(message, "commit message")
 
         parents = [self.head] if self.head is not None else []
 
@@ -50,8 +55,7 @@ class MiniGit:
     @_require_ready
     def create_branch(self, name):
         """Create a new branch pointing at the current HEAD commit."""
-        if name.strip() == "":
-            raise ValueError("Invalid args: branch name cannot be empty")
+        _require_not_empty(name, "branch name")
 
         if name in self.branches:
             raise ValueError(f"Branch already exists: {name}")
@@ -60,8 +64,7 @@ class MiniGit:
 
     def init(self, user_name):
         """Set a non-blank user, mark the repository ready, and keep existing history."""
-        if user_name.strip() == "":
-            raise ValueError("Invalid args: user name cannot be empty")
+        _require_not_empty(user_name, "user name")
 
         if self.branch not in self.branches:
             self.branches[self.branch] = self.head
