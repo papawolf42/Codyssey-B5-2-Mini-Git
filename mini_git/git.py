@@ -62,6 +62,17 @@ class MiniGit:
 
         self.branches[name] = self.head
 
+    @_require_ready
+    def switch(self, name):
+        """Switch the active branch and move HEAD to its tip commit."""
+        _require_not_empty(name, "branch name")
+
+        if name not in self.branches:
+            raise ValueError(f"Unknown branch: {name}")
+
+        self.branch = name
+        self.head = self.branches[name]
+
     def init(self, user_name):
         """Set a non-blank user, mark the repository ready, and keep existing history."""
         _require_not_empty(user_name, "user name")
