@@ -13,6 +13,11 @@ class TestMain(unittest.TestCase):
                 "Current user: Alice"
             ),
             'commit "Initial commit"': "] Initial commit",
+            "branch feature": "Created branch: feature",
+            "BRANCH feature": "Branch already exists: feature",
+            "switch feature": "Switched to branch: feature",
+            'commit "Feature commit"': "[feature ",
+            "switch nothing": "Unknown branch: nothing",
             'COMMIT "unclosed': "쌍따옴표가 닫히지 않았습니다.",
             "nothing": "Unknown command: nothing",
             "quit": "",
