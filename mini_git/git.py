@@ -1,9 +1,22 @@
 """MiniGit repository logic and Commit model."""
 
+import functools
 import hashlib
 from datetime import datetime
 
 from mini_git.hash import _TruncIndex
+
+
+def _require_ready(func):
+    """Ensure MiniGit is initialized before running a repository method."""
+
+    @functools.wraps(func)
+    def wrapper(self, *args, **kwargs):
+        if self.ready is False:
+            raise ValueError("Repository not initialized. Run INIT <user_name> first.")
+        return func(self, *args, **kwargs)
+
+    return wrapper
 
 
 class MiniGit:
@@ -17,10 +30,8 @@ class MiniGit:
         self.branch = "main"# default is main
         self.ready = False
 
+    @_require_ready
     def commit(self, message):
-        if self.ready is False:
-            raise ValueError("Repository not initialized. Run INIT <user_name> first.")
-
         if message.strip() == "":
             raise ValueError("Invalid args: commit message cannot be empty")
 
@@ -36,10 +47,24 @@ class MiniGit:
         self.head = commit.hash
         self.branches[self.branch] = commit.hash
 
+    @_require_ready
+    def create_branch(self, name):
+        """Create a new branch pointing at the current HEAD commit."""
+        if name.strip() == "":
+            raise ValueError("Invalid args: branch name cannot be empty")
+
+        if name in self.branches:
+            raise ValueError(f"Branch already exists: {name}")
+
+        self.branches[name] = self.head
+
     def init(self, user_name):
         """Set a non-blank user, mark the repository ready, and keep existing history."""
         if user_name.strip() == "":
             raise ValueError("Invalid args: user name cannot be empty")
+
+        if self.branch not in self.branches:
+            self.branches[self.branch] = self.head
 
         self.user = user_name
         self.ready = True
