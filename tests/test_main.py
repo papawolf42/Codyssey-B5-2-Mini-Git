@@ -12,11 +12,33 @@ class TestMain(unittest.TestCase):
                 "Current branch: main\n"
                 "Current user: Alice"
             ),
-            'commit "Initial commit"': "] Initial commit",
+            'commit "Initial commit"': "[main {hash}] Initial commit",
+
             "branch feature": "Created branch: feature",
             "BRANCH feature": "Branch already exists: feature",
             "switch feature": "Switched to branch: feature",
-            'commit "Feature commit"': "[feature ",
+            'commit "Feature commit"': "[feature {hash}] Feature commit",
+
+            "search feature": (
+                "Found 1 commit(s):\n"
+                "\n"
+                "- {hash}: Feature commit"
+            ),
+            "search commit": (
+                "Found 2 commit(s):\n"
+                "\n"
+                "- {hash}: Initial commit\n"
+                "- {hash}: Feature commit"
+            ),
+            "search --author=ALICE": (
+                "Found 2 commit(s):\n"
+                "\n"
+                "- {hash}: Initial commit\n"
+                "- {hash}: Feature commit"
+            ),
+            "search missing": "No commits found.",
+            "search --author=": "Invalid args: author cannot be empty",
+
             "switch nothing": "Unknown branch: nothing",
             'COMMIT "unclosed': "쌍따옴표가 닫히지 않았습니다.",
             "nothing": "Unknown command: nothing",
