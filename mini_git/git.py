@@ -5,6 +5,7 @@ import hashlib
 from datetime import datetime
 
 from mini_git.hash import _TruncIndex
+from mini_git.index import InvertedIndex
 
 
 def _require_ready(func):
@@ -31,6 +32,7 @@ class MiniGit:
         self.email = None
         self.commits: dict[str, Commit] = {}
         self.hash_index = _TruncIndex()
+        self.inverted_index = InvertedIndex()
         self.branches = {}
         self.head = None
         self.branch = "main"# default is main
@@ -49,6 +51,7 @@ class MiniGit:
 
         self.commits[commit.hash] = commit
         self.hash_index.add(commit.hash)
+        self.inverted_index.add(commit)
         self.head = commit.hash
         self.branches[self.branch] = commit.hash
 
@@ -72,6 +75,18 @@ class MiniGit:
 
         self.branch = name
         self.head = self.branches[name]
+
+    @_require_ready
+    def search_keyword(self, keyword):
+        """Return commits whose message contains keyword (case-insensitive)."""
+        _require_not_empty(keyword, "keyword")
+        return [self.commits[h] for h in self.inverted_index.search_keyword(keyword)]
+
+    @_require_ready
+    def search_author(self, author):
+        """Return commits created by author (case-insensitive)."""
+        _require_not_empty(author, "author")
+        return [self.commits[h] for h in self.inverted_index.search_author(author)]
 
     def init(self, user_name):
         """Set a non-blank user, mark the repository ready, and keep existing history."""
