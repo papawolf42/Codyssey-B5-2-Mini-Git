@@ -1,6 +1,9 @@
 """Command-line tokenizer with double-quote stripping."""
 
+from mini_git.decorator import handle_error
 
+
+@handle_error(ValueError)
 def tokenize(line):
     """Split a line on whitespace, keeping quoted whitespace and stripping quotes."""
     tokens = []

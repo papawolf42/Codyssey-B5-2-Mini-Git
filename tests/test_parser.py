@@ -21,8 +21,7 @@ class TestParser(unittest.TestCase):
             ['SEARCH', '--author=Gunwoo Kim']
             )
 
-        with self.assertRaises(ValueError):
-            tokenize('COMMIT "abc')
+        self.assertIsNone(tokenize('COMMIT "abc'))
 
         self.assertEqual(
             tokenize("    LOG    --sort-by=date   "),

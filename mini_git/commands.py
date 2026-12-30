@@ -1,5 +1,6 @@
 """MiniGit command dispatcher and output formatter."""
 
+from mini_git.decorator import handle_error
 from mini_git.git import MiniGit
 from mini_git.hash import short_hash
 
@@ -25,6 +26,7 @@ COMMANDS = {
 }
 
 
+@handle_error(ValueError)
 def run_command(git: MiniGit, tokens: list[str]):
     """Resolve and run a command after checking token count; return None if empty."""
     if len(tokens) == 0:
