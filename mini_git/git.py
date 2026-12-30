@@ -35,7 +35,7 @@ class MiniGit:
         self.inverted_index = InvertedIndex()
         self.branches = {}
         self.head = None
-        self.branch = "main"# default is main
+        self.branch = None
         self.ready = False
 
     @_require_ready
@@ -59,6 +59,9 @@ class MiniGit:
     def create_branch(self, name):
         """Create a new branch pointing at the current HEAD commit."""
         _require_not_empty(name, "branch name")
+
+        if self.head is None:
+            raise ValueError("Cannot create branch before first commit")
 
         if name in self.branches:
             raise ValueError(f"Branch already exists: {name}")
@@ -92,8 +95,8 @@ class MiniGit:
         """Set a non-blank user, mark the repository ready, and keep existing history."""
         _require_not_empty(user_name, "user name")
 
-        if self.branch not in self.branches:
-            self.branches[self.branch] = self.head
+        if self.branch is None:
+            self.branch = "main"
 
         self.user = user_name
         self.ready = True
