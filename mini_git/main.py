@@ -1,10 +1,10 @@
 """MiniGit prompt loop (currently echoes input)."""
 
-from mini_git.decorator import handle_repl_error
+from mini_git.decorator import handle_error
 from mini_git.parser import tokenize
 
 
-@handle_repl_error
+@handle_error((EOFError, KeyboardInterrupt))
 def main():
     """Echo input at the mini-git> prompt until exit or quit is entered."""
     while True:
@@ -16,7 +16,6 @@ def main():
         tokens = tokenize(line)
 
         if tokens[0].lower() in ("exit", "quit"):
-            print("장비를 정지합니다.")
             return
 
         print(line)
