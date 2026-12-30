@@ -1,0 +1,23 @@
+"""Tests for the MiniGit REPL entry point."""
+
+import unittest
+from tests.helpers import assert_outputs, run_repl
+
+
+class TestMain(unittest.TestCase):
+    def test_repl_flow(self):
+        steps = {
+            'init "Alice"': (
+                "Initialized repository.\n"
+                "Current branch: main\n"
+                "Current user: Alice"
+            ),
+            'commit "Initial commit"': "] Initial commit",
+            'COMMIT "unclosed': "쌍따옴표가 닫히지 않았습니다.",
+            "nothing": "Unknown command: nothing",
+            "quit": "",
+        }
+
+        output = run_repl(steps)
+
+        assert_outputs(self, output, steps)
