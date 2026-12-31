@@ -129,6 +129,7 @@ class MiniGit:
 
         if self.branch is None:
             self.branch = "main"
+            self.branches[self.branch] = None
 
         self.user = user_name
         self.ready = True

@@ -5,6 +5,22 @@ from mini_git.git import MiniGit
 
 
 class TestGitBasic(unittest.TestCase):
+    def test_init_creates_main_branch(self):
+        git = MiniGit()
+
+        git.init("Alice")
+
+        self.assertEqual(git.branch, "main")
+        self.assertEqual(git.branches, {"main": None})
+
+        git.switch("main")
+        with self.assertRaisesRegex(ValueError, "before first commit"):
+            git.create_branch("feature")
+
+        git.commit("first")
+
+        self.assertEqual(git.branches, {"main": git.head})
+
     def test_init_and_commit(self):
         git = MiniGit()
 
