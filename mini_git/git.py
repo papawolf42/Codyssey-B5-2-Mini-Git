@@ -7,6 +7,7 @@ from datetime import datetime
 from mini_git.graph import find_ancestors, shortest_path, topological_sort
 from mini_git.hash import _TruncIndex, short_hash
 from mini_git.index import InvertedIndex
+from mini_git.sort import merge_sort
 
 
 def _require_ready(func):
@@ -99,9 +100,16 @@ class MiniGit:
         return f"Switched to branch: {self.branch}"
 
     @_require_ready
-    def log(self):
-        """Return log text for all commits with parents before children."""
-        commits = [self.commits[h] for h in topological_sort(self.commits)]
+    def log(self, sort_by=None):
+        """Return log text for all commits, parents first unless sort_by is given."""
+        if sort_by is None:
+            commits = [self.commits[h] for h in topological_sort(self.commits)]
+        elif sort_by == "date":
+            commits = merge_sort(list(self.commits.values()), lambda c: c.timestamp)
+        elif sort_by == "author":
+            commits = merge_sort(list(self.commits.values()), lambda c: c.author)
+        else:
+            raise ValueError("Invalid args: sort key must be date or author")
 
         if len(commits) == 0:
             return "No commits yet"

@@ -57,7 +57,7 @@ class TestMain(unittest.TestCase):
                 "commit {hash} (Alice, {time})\n"
                 "Main commit"
             ),
-            "log extra": "Invalid args: 'log' expects 1, got 2",
+            "log extra": "Invalid args: log accepts only --sort-by=date|author",
 
             "switch nothing": "Unknown branch: nothing",
             'COMMIT "unclosed': "Invalid args: unclosed quote",

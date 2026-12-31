@@ -21,7 +21,14 @@ def _cmd_switch(git: MiniGit, tokens: list[str]):
 
 
 def _cmd_log(git: MiniGit, tokens: list[str]):
-    return git.log()
+    if len(tokens) == 1:
+        return git.log()
+
+    option = tokens[1]
+    if len(tokens) != 2 or not option.startswith("--sort-by="):
+        raise ValueError("Invalid args: log accepts only --sort-by=date|author")
+
+    return git.log(option.removeprefix("--sort-by="))
 
 
 def _cmd_path(git: MiniGit, tokens: list[str]):
@@ -47,7 +54,7 @@ COMMANDS = {
     "commit": (_cmd_commit, 2),
     "branch": (_cmd_branch, 2),
     "switch": (_cmd_switch, 2),
-    "log": (_cmd_log, 1),
+    "log": (_cmd_log, None),
     "path": (_cmd_path, 3),
     "ancestors": (_cmd_ancestors, 2),
     "search": (_cmd_search, 2),
