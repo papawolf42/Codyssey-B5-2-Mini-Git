@@ -68,6 +68,8 @@ class TestMain(unittest.TestCase):
             "log --sort-by=name": "Invalid args: sort key must be date or author",
             "log extra": "Invalid args: log accepts only --sort-by=date|author",
 
+            "merge feature": "[main {hash}] Merge branch 'feature'",
+
             "switch nothing": "Unknown branch: nothing",
             'COMMIT "unclosed': "Invalid args: unclosed quote",
             "nothing": "Unknown command: nothing",

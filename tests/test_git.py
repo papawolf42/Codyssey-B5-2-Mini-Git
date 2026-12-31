@@ -112,6 +112,44 @@ class TestGitBasic(unittest.TestCase):
         git.commits[login].parents = []
         self.assertEqual(git.path(login, payment), "No path")
 
+    def test_merge_two_branches(self):
+        git = MiniGit()
+
+        git.init("Alice")
+        git.commit("first")
+        first = git.head
+
+        git.create_branch("feature")
+        git.commit("payment")
+        payment = git.head
+
+        git.switch("feature")
+        git.commit("login")
+        login = git.head
+
+        git.switch("main")
+        git.merge("feature")
+        merged = git.head
+
+        self.assertEqual(git.commits[merged].parents, [payment, login])
+        self.assertEqual(git.branches, {"main": merged, "feature": login})
+
+        # 길이가 같은 두 길 중 hash가 작은 쪽을 골라야 한다.
+        smaller = min(payment, login)
+        self.assertEqual(
+            git.path(first, merged),
+            f"Path: {first[:6]} -> {smaller[:6]} -> {merged[:6]}",
+        )
+
+        self.assertEqual(git.merge("feature"), "Already up to date.")
+        self.assertEqual(git.head, merged)
+
+        with self.assertRaisesRegex(ValueError, "into itself"):
+            git.merge("main")
+
+        with self.assertRaisesRegex(ValueError, "Unknown branch: nope"):
+            git.merge("nope")
+
     def test_ancestors_of_commit(self):
         git = MiniGit()
 
