@@ -27,6 +27,15 @@ def _require_not_empty(value, label):
         raise ValueError(f"Invalid args: {label} cannot be empty")
 
 
+def _format_search(commits):
+    """Return search result text for commits."""
+    if len(commits) == 0:
+        return "No commits found."
+
+    lines = [f"- {short_hash(c.hash)}: {c.message}" for c in commits]
+    return f"Found {len(commits)} commit(s):\n\n" + "\n".join(lines)
+
+
 class MiniGit:
     def __init__(self):
         self.user = None
@@ -56,6 +65,8 @@ class MiniGit:
         self.head = commit.hash
         self.branches[self.branch] = commit.hash
 
+        return f"[{self.branch} {short_hash(commit.hash)}] {message}"
+
     @_require_ready
     def create_branch(self, name):
         """Create a new branch pointing at the current HEAD commit."""
@@ -69,6 +80,8 @@ class MiniGit:
 
         self.branches[name] = self.head
 
+        return f"Created branch: {name}"
+
     @_require_ready
     def switch(self, name):
         """Switch the active branch and move HEAD to its tip commit."""
@@ -79,6 +92,8 @@ class MiniGit:
 
         self.branch = name
         self.head = self.branches[name]
+
+        return f"Switched to branch: {self.branch}"
 
     @_require_ready
     def log(self):
@@ -96,15 +111,17 @@ class MiniGit:
 
     @_require_ready
     def search_keyword(self, keyword):
-        """Return commits whose message contains keyword (case-insensitive)."""
+        """Return search text for messages containing keyword (case-insensitive)."""
         _require_not_empty(keyword, "keyword")
-        return [self.commits[h] for h in self.inverted_index.search_keyword(keyword)]
+        commits = [self.commits[h] for h in self.inverted_index.search_keyword(keyword)]
+        return _format_search(commits)
 
     @_require_ready
     def search_author(self, author):
-        """Return commits created by author (case-insensitive)."""
+        """Return search text for commits created by author (case-insensitive)."""
         _require_not_empty(author, "author")
-        return [self.commits[h] for h in self.inverted_index.search_author(author)]
+        commits = [self.commits[h] for h in self.inverted_index.search_author(author)]
+        return _format_search(commits)
 
     def init(self, user_name):
         """Set a non-blank user, mark the repository ready, and keep existing history."""
@@ -115,6 +132,12 @@ class MiniGit:
 
         self.user = user_name
         self.ready = True
+
+        return (
+            "Initialized repository.\n"
+            f"Current branch: {self.branch}\n"
+            f"Current user: {self.user}"
+        )
 
 class Commit:
     def __init__(self, message, parents, author, email):

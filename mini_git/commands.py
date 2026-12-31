@@ -1,32 +1,23 @@
-"""MiniGit command dispatcher and output formatter."""
+"""MiniGit command dispatcher."""
 
 from mini_git.decorator import handle_error
 from mini_git.git import MiniGit
-from mini_git.hash import short_hash
 
 
 def _cmd_init(git: MiniGit, tokens: list[str]):
-    git.init(tokens[1])
-    return (
-        "Initialized repository.\n"
-        f"Current branch: {git.branch}\n"
-        f"Current user: {git.user}"
-    )
+    return git.init(tokens[1])
 
 
 def _cmd_commit(git: MiniGit, tokens: list[str]):
-    git.commit(tokens[1])
-    return f"[{git.branch} {short_hash(git.head)}] {tokens[1]}"
+    return git.commit(tokens[1])
 
 
 def _cmd_branch(git: MiniGit, tokens: list[str]):
-    git.create_branch(tokens[1])
-    return f"Created branch: {tokens[1]}"
+    return git.create_branch(tokens[1])
 
 
 def _cmd_switch(git: MiniGit, tokens: list[str]):
-    git.switch(tokens[1])
-    return f"Switched to branch: {git.branch}"
+    return git.switch(tokens[1])
 
 
 def _cmd_log(git: MiniGit, tokens: list[str]):
@@ -36,15 +27,9 @@ def _cmd_log(git: MiniGit, tokens: list[str]):
 def _cmd_search(git: MiniGit, tokens: list[str]):
     arg = tokens[1]
     if arg.startswith("--author="):
-        commits = git.search_author(arg.removeprefix("--author="))
-    else:
-        commits = git.search_keyword(arg)
+        return git.search_author(arg.removeprefix("--author="))
 
-    if len(commits) == 0:
-        return "No commits found."
-
-    lines = [f"- {short_hash(c.hash)}: {c.message}" for c in commits]
-    return f"Found {len(commits)} commit(s):\n\n" + "\n".join(lines)
+    return git.search_keyword(arg)
 
 
 # (실행 함수, 예상 토큰 수). None이면 가변 길이로 핸들러가 직접 검사한다.
