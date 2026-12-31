@@ -80,6 +80,32 @@ class TestGitBasic(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown commit: zzz"):
             git.path(first, "zzz")
 
+    def test_ancestors_of_commit(self):
+        git = MiniGit()
+
+        git.init("Alice")
+        git.commit("first")
+        first = git.head
+
+        git.create_branch("feature")
+        git.commit("payment")
+
+        git.switch("feature")
+        git.commit("login")
+        login = git.head
+
+        git.commit("fix")
+        fix = git.head
+
+        self.assertEqual(
+            git.ancestors(fix),
+            f"- {login[:6]}: login\n- {first[:6]}: first",
+        )
+        self.assertEqual(git.ancestors(first), "No ancestors")
+
+        with self.assertRaisesRegex(ValueError, "Unknown commit: zzz"):
+            git.ancestors("zzz")
+
     def test_invalid_inputs(self):
         git = MiniGit()
 
