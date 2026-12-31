@@ -5,7 +5,7 @@ import hashlib
 from datetime import datetime
 
 from mini_git.graph import topological_sort
-from mini_git.hash import _TruncIndex
+from mini_git.hash import _TruncIndex, short_hash
 from mini_git.index import InvertedIndex
 
 
@@ -82,8 +82,17 @@ class MiniGit:
 
     @_require_ready
     def log(self):
-        """Return all commits with parents before children."""
-        return [self.commits[h] for h in topological_sort(self.commits)]
+        """Return log text for all commits with parents before children."""
+        commits = [self.commits[h] for h in topological_sort(self.commits)]
+
+        if len(commits) == 0:
+            return "No commits yet"
+
+        lines = [
+            f"commit {short_hash(c.hash)} ({c.author}, {c.timestamp:%Y-%m-%d %H:%M:%S})\n{c.message}"
+            for c in commits
+        ]
+        return "\n".join(lines)
 
     @_require_ready
     def search_keyword(self, keyword):

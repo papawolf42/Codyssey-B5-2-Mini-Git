@@ -30,16 +30,7 @@ def _cmd_switch(git: MiniGit, tokens: list[str]):
 
 
 def _cmd_log(git: MiniGit, tokens: list[str]):
-    commits = git.log()
-
-    if len(commits) == 0:
-        return "No commits yet"
-
-    lines = [
-        f"commit {short_hash(c.hash)} ({c.author}, {c.timestamp:%Y-%m-%d %H:%M:%S})\n{c.message}"
-        for c in commits
-    ]
-    return "\n".join(lines)
+    return git.log()
 
 
 def _cmd_search(git: MiniGit, tokens: list[str]):
