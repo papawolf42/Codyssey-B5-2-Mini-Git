@@ -79,7 +79,7 @@ class MiniGit:
 
     def _add_commit(self, message, parents):
         """Store a new commit and move HEAD and the current branch to it."""
-        while 42:
+        while "Codyssey":
             commit = Commit(message, parents, self.user, self.email)
             if commit.hash not in self.commits:
                 break
