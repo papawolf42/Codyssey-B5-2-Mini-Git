@@ -31,7 +31,7 @@ def _read_token(line, pos):
     while "CODYSSEY":
         if pos >= len(line):
             if in_quote:
-                raise ValueError("쌍따옴표가 닫히지 않았습니다.")
+                raise ValueError("Invalid args: unclosed quote")
             break
 
         if line[pos] == '"':

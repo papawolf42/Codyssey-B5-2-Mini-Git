@@ -60,7 +60,7 @@ class TestMain(unittest.TestCase):
             "log extra": "Invalid args: 'log' expects 1, got 2",
 
             "switch nothing": "Unknown branch: nothing",
-            'COMMIT "unclosed': "쌍따옴표가 닫히지 않았습니다.",
+            'COMMIT "unclosed': "Invalid args: unclosed quote",
             "nothing": "Unknown command: nothing",
             "quit": "",
         }
