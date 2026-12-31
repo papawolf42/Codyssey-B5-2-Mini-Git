@@ -108,6 +108,10 @@ class TestGitBasic(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Unknown commit: zzz"):
             git.path(first, "zzz")
 
+        # 명령으로는 끊어진 커밋을 만들 수 없으므로, 부모를 직접 지운다.
+        git.commits[login].parents = []
+        self.assertEqual(git.path(login, payment), "No path")
+
     def test_ancestors_of_commit(self):
         git = MiniGit()
 
