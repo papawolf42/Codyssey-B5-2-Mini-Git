@@ -53,6 +53,33 @@ class TestGitBasic(unittest.TestCase):
 
         self.assertEqual(messages, ["first", "second", "third"])
 
+    def test_path_between_commits(self):
+        git = MiniGit()
+
+        git.init("Alice")
+        git.commit("first")
+        first = git.head
+
+        git.create_branch("feature")
+        git.commit("payment")
+        payment = git.head
+
+        git.switch("feature")
+        git.commit("login")
+        login = git.head
+
+        self.assertEqual(
+            git.path(first, payment),
+            f"Path: {first[:6]} -> {payment[:6]}",
+        )
+        self.assertEqual(
+            git.path(login, payment),
+            f"Path: {login[:6]} -> {first[:6]} -> {payment[:6]}",
+        )
+
+        with self.assertRaisesRegex(ValueError, "Unknown commit: zzz"):
+            git.path(first, "zzz")
+
     def test_invalid_inputs(self):
         git = MiniGit()
 
