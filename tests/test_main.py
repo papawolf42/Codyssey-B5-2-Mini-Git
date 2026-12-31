@@ -31,6 +31,13 @@ class TestMain(unittest.TestCase):
                 "- {hash}: Initial commit\n"
                 "- {hash}: Feature commit"
             ),
+            'search "FEATURE commit"': (
+                "Found 1 commit(s):\n"
+                "\n"
+                "- {hash}: Feature commit"
+            ),
+            'search "initial feature"': "No commits found.",
+            'search "  "': "Invalid args: keyword cannot be empty",
             "search --author=ALICE": (
                 "Found 2 commit(s):\n"
                 "\n"

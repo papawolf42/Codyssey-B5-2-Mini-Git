@@ -20,9 +20,18 @@ class InvertedIndex:
             self.authors[author_key] = []
         self.authors[author_key].append(commit.hash)
 
-    def search_keyword(self, keyword):
-        """Return commit hashes matching keyword (case-insensitive)."""
-        return list(self.keywords.get(keyword.lower(), []))
+    def search_keyword(self, keywords):
+        """Return commit hashes matching every word in keywords (case-insensitive).
+
+        Caller must ensure keywords has at least one word.
+        """
+        matches = list(self.keywords.get(keywords[0].lower(), []))
+
+        for word in keywords[1:]:
+            hashes = set(self.keywords.get(word.lower(), []))
+            matches = [h for h in matches if h in hashes]
+
+        return matches
 
     def search_author(self, author):
         """Return commit hashes matching author (case-insensitive)."""

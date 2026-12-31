@@ -110,10 +110,12 @@ class MiniGit:
         return "\n".join(lines)
 
     @_require_ready
-    def search_keyword(self, keyword):
-        """Return search text for messages containing keyword (case-insensitive)."""
-        _require_not_empty(keyword, "keyword")
-        commits = [self.commits[h] for h in self.inverted_index.search_keyword(keyword)]
+    def search_keyword(self, keywords):
+        """Return search text for messages containing every word in keywords."""
+        if len(keywords) == 0:
+            raise ValueError("Invalid args: keyword cannot be empty")
+
+        commits = [self.commits[h] for h in self.inverted_index.search_keyword(keywords)]
         return _format_search(commits)
 
     @_require_ready

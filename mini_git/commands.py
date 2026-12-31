@@ -29,7 +29,8 @@ def _cmd_search(git: MiniGit, tokens: list[str]):
     if arg.startswith("--author="):
         return git.search_author(arg.removeprefix("--author="))
 
-    return git.search_keyword(arg)
+    keywords = arg.split()
+    return git.search_keyword(keywords)
 
 
 # (실행 함수, 예상 토큰 수). None이면 가변 길이로 핸들러가 직접 검사한다.
