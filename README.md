@@ -80,3 +80,20 @@ Found 2 commit(s):
 | `log` | Initial → Login → Payment → Fix login |
 | `log --sort-by=date` | Initial → Login → Fix login → Payment |
 | `log --sort-by=author` | Payment(Alice) → Initial(Bob) → Login(Bob) → Fix login(Bob) |
+
+## 파일 구조
+
+```text
+B5-2/
+├── main.py            # 실행 시작점
+└── mini_git/
+    ├── main.py        # 입력과 출력 반복
+    ├── parser.py      # 입력을 단어로 나누기
+    ├── commands.py    # 명령 연결과 인자 검사
+    ├── git.py         # 커밋, 브랜치, 사용자 관리
+    ├── graph.py       # 위상 정렬, 최단 경로, 조상 탐색
+    ├── sort.py        # 병합 정렬
+    ├── index.py       # 역색인 검색
+    ├── hash.py        # 짧은 hash 표시와 찾기
+    └── decorator.py   # 오류 메시지 출력
+```
