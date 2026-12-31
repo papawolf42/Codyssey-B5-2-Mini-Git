@@ -20,6 +20,10 @@ def _cmd_switch(git: MiniGit, tokens: list[str]):
     return git.switch(tokens[1])
 
 
+def _cmd_merge(git: MiniGit, tokens: list[str]):
+    return git.merge(tokens[1])
+
+
 def _cmd_log(git: MiniGit, tokens: list[str]):
     if len(tokens) == 1:
         return git.log()
@@ -54,6 +58,7 @@ COMMANDS = {
     "commit": (_cmd_commit, 2),
     "branch": (_cmd_branch, 2),
     "switch": (_cmd_switch, 2),
+    "merge": (_cmd_merge, 2),
     "log": (_cmd_log, None),
     "path": (_cmd_path, 3),
     "ancestors": (_cmd_ancestors, 2),

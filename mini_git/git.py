@@ -58,6 +58,27 @@ class MiniGit:
 
         parents = [self.head] if self.head is not None else []
 
+        return self._add_commit(message, parents)
+
+    @_require_ready
+    def merge(self, name):
+        """Merge a branch into the current one with a two-parent commit."""
+        _require_not_empty(name, "branch name")
+
+        if name not in self.branches:
+            raise ValueError(f"Unknown branch: {name}")
+
+        if name == self.branch:
+            raise ValueError("Cannot merge a branch into itself")
+
+        target = self.branches[name]
+        if target == self.head or target in find_ancestors(self.commits, self.head):
+            return "Already up to date."
+
+        return self._add_commit(f"Merge branch '{name}'", [self.head, target])
+
+    def _add_commit(self, message, parents):
+        """Store a new commit and move HEAD and the current branch to it."""
         while 42:
             commit = Commit(message, parents, self.user, self.email)
             if commit.hash not in self.commits:
