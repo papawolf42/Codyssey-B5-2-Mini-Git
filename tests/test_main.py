@@ -12,6 +12,7 @@ class TestMain(unittest.TestCase):
                 "Current branch: main\n"
                 "Current user: Alice"
             ),
+            "log": "No commits yet",
             'commit "Initial commit"': "[main {hash}] Initial commit",
 
             "branch feature": "Created branch: feature",
@@ -38,6 +39,18 @@ class TestMain(unittest.TestCase):
             ),
             "search missing": "No commits found.",
             "search --author=": "Invalid args: author cannot be empty",
+
+            "switch main": "Switched to branch: main",
+            'commit "Main commit"': "[main {hash}] Main commit",
+            "LOG": (
+                "commit {hash} (Alice, {time})\n"
+                "Initial commit\n"
+                "commit {hash} (Alice, {time})\n"
+                "Feature commit\n"
+                "commit {hash} (Alice, {time})\n"
+                "Main commit"
+            ),
+            "log extra": "Invalid args: 'log' expects 1, got 2",
 
             "switch nothing": "Unknown branch: nothing",
             'COMMIT "unclosed': "쌍따옴표가 닫히지 않았습니다.",

@@ -22,6 +22,21 @@ class TestGitBasic(unittest.TestCase):
         git.init("Bob")
         self.assertIn(first, git.commits)
 
+    def test_log_puts_parents_before_children(self):
+        git = MiniGit()
+
+        git.init("Alice")
+        git.commit("first")
+        git.commit("second")
+        git.commit("third")
+
+        # 명령으로는 늘 부모가 먼저 저장되므로, 저장 순서를 일부러 뒤집는다.
+        git.commits = dict(reversed(git.commits.items()))
+
+        messages = git.log().splitlines()[1::2]
+
+        self.assertEqual(messages, ["first", "second", "third"])
+
     def test_invalid_inputs(self):
         git = MiniGit()
 

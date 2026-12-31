@@ -33,8 +33,24 @@ def _is_short_hash(token):
     return True
 
 
+def _is_log_time(token):
+    """Return True if token has the YYYY-MM-DD HH:MM:SS shape."""
+    shape = "0000-00-00 00:00:00"
+    if len(token) != len(shape):
+        return False
+
+    for ch, expected in zip(token, shape):
+        if expected == "0":
+            if ch not in "0123456789":
+                return False
+        elif ch != expected:
+            return False
+
+    return True
+
+
 def _mask_hash(text):
-    """Replace 6-char hex commit hashes in known output slots with {hash}."""
+    """Replace commit hashes and log times in known output slots with {hash} and {time}."""
     lines = []
 
     for line in text.splitlines():
@@ -48,6 +64,11 @@ def _mask_hash(text):
             token = prefix[2:]
             if _is_short_hash(token):
                 line = f"- {{hash}}: {message}"
+        elif line.startswith("commit ") and line.endswith(")") and ", " in line:
+            head, log_time = line[:-1].rsplit(", ", 1)
+            parts = head.split(" ", 2)
+            if len(parts) == 3 and _is_short_hash(parts[1]) and _is_log_time(log_time):
+                line = f"commit {{hash}} {parts[2]}, {{time}})"
 
         lines.append(line)
 
