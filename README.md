@@ -22,6 +22,7 @@ Windows에서 `python`이 실행되지 않으면 이 문서의 명령에서 `pyt
 | `COMMIT <message>` | 새 커밋 생성 |
 | `BRANCH <branch_name>` | 새 브랜치 생성 (첫 커밋 이후) |
 | `SWITCH <branch_name>` | 브랜치 전환 |
+| `MERGE <branch_name>` | 현재 브랜치에 다른 브랜치 병합 |
 | `LOG` | 부모가 먼저 나오게 모든 커밋 출력 |
 | `LOG --sort-by=date\|author` | 날짜순 또는 작성자순 출력 |
 | `PATH <commit1> <commit2>` | 최단 경로 출력, 없으면 `No path` |
