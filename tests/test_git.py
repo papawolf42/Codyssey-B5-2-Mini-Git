@@ -1,6 +1,7 @@
 """Tests for core MiniGit behavior."""
 
 import unittest
+from datetime import datetime
 from mini_git.git import MiniGit
 
 
@@ -52,6 +53,33 @@ class TestGitBasic(unittest.TestCase):
         messages = git.log().splitlines()[1::2]
 
         self.assertEqual(messages, ["first", "second", "third"])
+
+    def test_log_sorts_by_date_and_author(self):
+        git = MiniGit()
+
+        git.init("alice")
+        git.commit("first")
+
+        git.init("Bob")
+        git.commit("second")
+
+        git.init("alice")
+        git.commit("third")
+
+        # 만든 순서와 날짜순이 달라지도록 시각을 직접 정한다.
+        first, second, third = git.commits.values()
+        first.timestamp = datetime(2026, 1, 2)
+        second.timestamp = datetime(2026, 1, 3)
+        third.timestamp = datetime(2026, 1, 1)
+
+        by_date = git.log("date").splitlines()[1::2]
+        by_author = git.log("author").splitlines()[1::2]
+
+        self.assertEqual(by_date, ["third", "first", "second"])
+        self.assertEqual(by_author, ["second", "first", "third"])
+
+        with self.assertRaisesRegex(ValueError, "Invalid args"):
+            git.log("name")
 
     def test_path_between_commits(self):
         git = MiniGit()

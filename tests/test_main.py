@@ -57,6 +57,15 @@ class TestMain(unittest.TestCase):
                 "commit {hash} (Alice, {time})\n"
                 "Main commit"
             ),
+            "log --sort-by=date": (
+                "commit {hash} (Alice, {time})\n"
+                "Initial commit\n"
+                "commit {hash} (Alice, {time})\n"
+                "Feature commit\n"
+                "commit {hash} (Alice, {time})\n"
+                "Main commit"
+            ),
+            "log --sort-by=name": "Invalid args: sort key must be date or author",
             "log extra": "Invalid args: log accepts only --sort-by=date|author",
 
             "switch nothing": "Unknown branch: nothing",
