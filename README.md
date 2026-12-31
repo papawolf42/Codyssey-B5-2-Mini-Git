@@ -34,3 +34,49 @@ Windows에서 `python`이 실행되지 않으면 이 문서의 명령에서 `pyt
 - hash는 앞부분만 입력해도 됩니다.
 - `INIT`을 다시 실행하면 사용자만 바뀝니다.
 - 검색은 공백으로 나눈 단어 전체가 같아야 찾습니다.
+
+## 사용 예
+
+두 브랜치에 커밋을 나눠 만듭니다.
+
+```text
+init "Bob"
+commit "Initial"
+branch feature
+switch feature
+commit "Login"
+commit "Fix login"
+switch main
+init "Alice"
+commit "Payment"
+```
+
+커밋은 이렇게 이어집니다. hash는 실행할 때마다 다릅니다.
+
+```text
+b40602 ─┬─ 424ed6 ── a8eefd   feature
+        └─ bb4184             main
+```
+
+```text
+mini-git> path a8eefd bb4184
+Path: a8eefd -> 424ed6 -> b40602 -> bb4184
+
+mini-git> ancestors a8eefd
+- 424ed6: Login
+- b40602: Initial
+
+mini-git> search login
+Found 2 commit(s):
+
+- 424ed6: Login
+- a8eefd: Fix login
+```
+
+로그는 정렬 기준에 따라 순서가 달라집니다.
+
+| 명령 | 출력 순서 |
+|---|---|
+| `log` | Initial → Login → Payment → Fix login |
+| `log --sort-by=date` | Initial → Login → Fix login → Payment |
+| `log --sort-by=author` | Payment(Alice) → Initial(Bob) → Login(Bob) → Fix login(Bob) |
