@@ -4,6 +4,7 @@ import functools
 import hashlib
 from datetime import datetime
 
+from mini_git.graph import topological_sort
 from mini_git.hash import _TruncIndex
 from mini_git.index import InvertedIndex
 
@@ -78,6 +79,11 @@ class MiniGit:
 
         self.branch = name
         self.head = self.branches[name]
+
+    @_require_ready
+    def log(self):
+        """Return all commits with parents before children."""
+        return [self.commits[h] for h in topological_sort(self.commits)]
 
     @_require_ready
     def search_keyword(self, keyword):

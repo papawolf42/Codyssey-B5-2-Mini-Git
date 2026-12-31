@@ -29,6 +29,19 @@ def _cmd_switch(git: MiniGit, tokens: list[str]):
     return f"Switched to branch: {git.branch}"
 
 
+def _cmd_log(git: MiniGit, tokens: list[str]):
+    commits = git.log()
+
+    if len(commits) == 0:
+        return "No commits yet"
+
+    lines = [
+        f"commit {short_hash(c.hash)} ({c.author}, {c.timestamp:%Y-%m-%d %H:%M:%S})\n{c.message}"
+        for c in commits
+    ]
+    return "\n".join(lines)
+
+
 def _cmd_search(git: MiniGit, tokens: list[str]):
     arg = tokens[1]
     if arg.startswith("--author="):
@@ -49,6 +62,7 @@ COMMANDS = {
     "commit": (_cmd_commit, 2),
     "branch": (_cmd_branch, 2),
     "switch": (_cmd_switch, 2),
+    "log": (_cmd_log, 1),
     "search": (_cmd_search, 2),
 }
 
