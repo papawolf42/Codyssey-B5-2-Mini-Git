@@ -4,7 +4,7 @@ import functools
 import hashlib
 from datetime import datetime
 
-from mini_git.graph import shortest_path, topological_sort
+from mini_git.graph import find_ancestors, shortest_path, topological_sort
 from mini_git.hash import _TruncIndex, short_hash
 from mini_git.index import InvertedIndex
 
@@ -126,6 +126,20 @@ class MiniGit:
             return "No path"
 
         return "Path: " + " -> ".join([short_hash(h) for h in hashes])
+
+    @_require_ready
+    def ancestors(self, start):
+        """Return text listing every ancestor of a commit, nearest first."""
+        _require_not_empty(start, "commit hash")
+
+        start_hash = self.hash_index.resolve(start)
+
+        hashes = find_ancestors(self.commits, start_hash)
+        if len(hashes) == 0:
+            return "No ancestors"
+
+        lines = [f"- {short_hash(h)}: {self.commits[h].message}" for h in hashes]
+        return "\n".join(lines)
 
     @_require_ready
     def search_keyword(self, keywords):
