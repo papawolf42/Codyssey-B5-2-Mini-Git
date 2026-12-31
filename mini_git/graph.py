@@ -52,3 +52,38 @@ def topological_sort(commits):
         raise ValueError("Cycle detected in commit graph")
 
     return order
+
+
+def shortest_path(commits, start, goal):
+    """Return the shortest undirected path, or None if unreachable.
+
+    Ties go to the smallest path in hash order; hashes must share one length.
+    """
+    graph = build_graph(commits, "both")
+    distance = {goal: 0}
+
+    queue = deque([goal])
+    while queue:
+        current = queue.popleft()
+
+        for neighbor in graph[current]:
+            if neighbor not in distance:
+                distance[neighbor] = distance[current] + 1
+                queue.append(neighbor)
+
+    if start not in distance:
+        return None
+
+    path = [start]
+    current = start
+    while current != goal:
+        closest = None
+        for neighbor in graph[current]:
+            if distance[neighbor] == distance[current] - 1:
+                if closest is None or neighbor < closest:
+                    closest = neighbor
+
+        path.append(closest)
+        current = closest
+
+    return path
