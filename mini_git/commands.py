@@ -24,6 +24,10 @@ def _cmd_log(git: MiniGit, tokens: list[str]):
     return git.log()
 
 
+def _cmd_path(git: MiniGit, tokens: list[str]):
+    return git.path(tokens[1], tokens[2])
+
+
 def _cmd_search(git: MiniGit, tokens: list[str]):
     arg = tokens[1]
     if arg.startswith("--author="):
@@ -40,6 +44,7 @@ COMMANDS = {
     "branch": (_cmd_branch, 2),
     "switch": (_cmd_switch, 2),
     "log": (_cmd_log, 1),
+    "path": (_cmd_path, 3),
     "search": (_cmd_search, 2),
 }
 

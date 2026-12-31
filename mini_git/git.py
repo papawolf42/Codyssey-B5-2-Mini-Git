@@ -4,7 +4,7 @@ import functools
 import hashlib
 from datetime import datetime
 
-from mini_git.graph import topological_sort
+from mini_git.graph import shortest_path, topological_sort
 from mini_git.hash import _TruncIndex, short_hash
 from mini_git.index import InvertedIndex
 
@@ -111,6 +111,21 @@ class MiniGit:
             for c in commits
         ]
         return "\n".join(lines)
+
+    @_require_ready
+    def path(self, start, goal):
+        """Return text for the shortest path between two commit hash prefixes."""
+        _require_not_empty(start, "commit hash")
+        _require_not_empty(goal, "commit hash")
+
+        start_hash = self.hash_index.resolve(start)
+        goal_hash = self.hash_index.resolve(goal)
+
+        hashes = shortest_path(self.commits, start_hash, goal_hash)
+        if hashes is None:
+            return "No path"
+
+        return "Path: " + " -> ".join([short_hash(h) for h in hashes])
 
     @_require_ready
     def search_keyword(self, keywords):
