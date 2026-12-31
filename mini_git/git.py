@@ -37,6 +37,8 @@ def _format_search(commits):
 
 
 class MiniGit:
+    """As much Git as I could fit. But not bigGit."""
+
     def __init__(self):
         self.user = None
         self.email = None
@@ -50,6 +52,7 @@ class MiniGit:
 
     @_require_ready
     def commit(self, message):
+        """Create a commit on the current branch and move HEAD to it."""
         _require_not_empty(message, "commit message")
 
         parents = [self.head] if self.head is not None else []
@@ -143,6 +146,8 @@ class MiniGit:
         )
 
 class Commit:
+    """Store one commit's message, author, time, parents, and hash."""
+
     def __init__(self, message, parents, author, email):
         self.message = message
         self.author = author
