@@ -87,3 +87,22 @@ def shortest_path(commits, start, goal):
         current = closest
 
     return path
+
+
+def find_ancestors(commits, start):
+    """Return every ancestor of start, nearest first, excluding start."""
+    parents = build_graph(commits, "parents")
+    visited = {start}
+
+    order = []
+    queue = deque([start])
+    while queue:
+        current = queue.popleft()
+
+        for parent in parents[current]:
+            if parent not in visited:
+                visited.add(parent)
+                order.append(parent)
+                queue.append(parent)
+
+    return order
